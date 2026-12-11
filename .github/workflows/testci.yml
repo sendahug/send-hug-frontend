@@ -43,7 +43,7 @@ jobs:
         run: npm install
 
       - name: Install playwright
-        run: npx playwright@1.66.0 install --with-deps
+        run: npx playwright install --with-deps
 
       - name: run tests
         run: npm run test

@@ -4,7 +4,7 @@ import {
   AngularLinkerPlugin,
   ProvideStandaloneFilesPlugin,
   GlobalStylesPlugin,
-} from "./plugins";
+} from "./plugins.ts";
 import * as path from "path";
 
 const standaloneFiles = [
@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     sourcemap: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         manualChunks(id) {
           if (id.includes("polyfill.js") || id.includes("zone.js")) {
@@ -59,13 +59,13 @@ export default defineConfig(({ mode }) => ({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
-      "@app": path.resolve(__dirname, "./src/app"),
-      "@admin": path.resolve(__dirname, "./src/app/admin"),
-      "@forms": path.resolve(__dirname, "./src/app/components/forms"),
-      "@common": path.resolve(__dirname, "./src/app/components/common"),
-      "@routes": path.resolve(__dirname, "./src/app/routes"),
-      "@tests": path.resolve(__dirname, "./src/tests"),
+      "@": path.resolve(import.meta.dirname, "./src"),
+      "@app": path.resolve(import.meta.dirname, "./src/app"),
+      "@admin": path.resolve(import.meta.dirname, "./src/app/admin"),
+      "@forms": path.resolve(import.meta.dirname, "./src/app/components/forms"),
+      "@common": path.resolve(import.meta.dirname, "./src/app/components/common"),
+      "@routes": path.resolve(import.meta.dirname, "./src/app/routes"),
+      "@tests": path.resolve(import.meta.dirname, "./src/tests"),
     },
   },
 }));

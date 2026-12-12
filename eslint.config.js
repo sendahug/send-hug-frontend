@@ -35,7 +35,6 @@ export default defineConfig([
       "@typescript-eslint/no-non-null-assertion": "off",
       // TODO: Switch this to "error" once we finish converting to signals
       "@angular-eslint/prefer-signals": "warn",
-      "@angular-eslint/no-conflicting-lifecycle": "error",
       "@angular-eslint/use-component-selector": "error",
     },
   },

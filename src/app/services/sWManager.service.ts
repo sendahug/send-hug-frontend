@@ -31,7 +31,7 @@
 */
 
 // Angular imports
-import { Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 
 // Other imports
 import { openDB, IDBPDatabase, IDBPCursorWithValue } from "idb";
@@ -56,24 +56,18 @@ type PostsMessagesCursor =
   | null
   | undefined;
 type ThreadsCursor =
-  | IDBPCursorWithValue<MyDB, ["threads"], "threads", "latest", "readwrite">
-  | null
-  | undefined;
+  IDBPCursorWithValue<MyDB, ["threads"], "threads", "latest", "readwrite"> | null | undefined;
 type DBCursor =
-  | IDBPCursorWithValue<MyDB, [IdbStoreType], IdbStoreType, unknown, "readwrite">
-  | null
-  | undefined;
+  IDBPCursorWithValue<MyDB, [IdbStoreType], IdbStoreType, unknown, "readwrite"> | null | undefined;
 
 @Injectable({
   providedIn: "root",
 })
 export class SWManager {
+  private alertsService = inject(AlertsService);
   activeServiceWorkerReg: ServiceWorkerRegistration | undefined;
   currentDB: Promise<IDBPDatabase<MyDB>> | undefined;
   databaseVersion = 5;
-
-  // CTOR
-  constructor(private alertsService: AlertsService) {}
 
   /*
   Function Name: registerSW()

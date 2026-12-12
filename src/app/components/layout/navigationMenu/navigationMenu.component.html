@@ -18,16 +18,16 @@
   <nav id="navMenu" role="navigation">
     <a [routerLink]="['/']"><img alt="send a hug logo" id="siteLogo" [src]="SiteLogoSrc" /></a>
     <button
+      *ngIf="showMenuButton()"
       id="menuBtn"
       aria-label="open navigation menu"
-      [ngClass]="menuButtonClass()"
-      [attr.aria-hidden]="!showMenuButton()"
+      class="navLink"
       (click)="toggleMenu()"
     >
       <!-- prettier-ignore -->
       <fa-icon class="fa-bars" [icon]="faBars"></fa-icon>
     </button>
-    <div *ngIf="showMenu()" id="navLinks" [ngClass]="navMenuClass()">
+    <div *ngIf="showMenuForCurrentWidth()" id="navLinks" [ngClass]="navMenuClass()">
       <a [routerLink]="['/']" [ngClass]="getClassForNavItem('/')">
         <svg
           xmlns="http://www.w3.org/2000/svg"

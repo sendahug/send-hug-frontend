@@ -43,9 +43,17 @@
                 name: e.description,
                 stack: e.stack,
                 expected: e.expected,
-                actual: e.actual,
+                actual: String(e.actual),
               });
             });
+          }
+        },
+        suiteDone: function (result) {
+          console.log(`Suite ${result.fullName} completed with result: ${result.status}`);
+
+          for (const expectation of result.failedExpectations) {
+            console.log("Suite " + expectation.message);
+            console.log(expectation.stack);
           }
         },
         jasmineDone: (result) => {
@@ -67,7 +75,14 @@
       });
 
       (async () => {
-        await import("./plugins/tests.ts");
+        await import("./plugins/tests.ts")
+          .then(() => {
+            console.log("Tests plugin loaded");
+          })
+          .catch((error) => {
+            console.error("Failed to load tests plugin", error);
+            sessionFailed(error);
+          });
 
         await sessionStarted();
         const { testFile, watch, debug, testFrameworkConfig } = await getConfig();

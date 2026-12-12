@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 import globals from "globals";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 import jasmine from "eslint-plugin-jasmine";
-import pluginCypress from "eslint-plugin-cypress/flat";
+import pluginCypress from "eslint-plugin-cypress";
 import angularEslint from "angular-eslint";
 
 export default defineConfig([
@@ -49,6 +49,7 @@ export default defineConfig([
       "@angular-eslint/template/attributes-order": "error",
       "@angular-eslint/template/no-any": "error",
       "@angular-eslint/template/no-duplicate-attributes": "error",
+      "@angular-eslint/template/prefer-control-flow": "off",
     },
   },
   {

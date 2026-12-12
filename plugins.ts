@@ -32,16 +32,16 @@ import { transformAsync } from "@babel/core";
 import defaultLinkerPlugin from "@angular/compiler-cli/linker/babel";
 import less from "less";
 import fs from "node:fs";
-import AngularBuilder from "./plugins/builder/src/builder.base";
+import AngularBuilder from "./plugins/builder/src/builder.base.ts";
 import {
   hmrPlugin,
   addCompilerPlugin,
   addPolyfillsPlugin,
-} from "./plugins/builder/src/builderPlugins";
+} from "./plugins/builder/src/builderPlugins.ts";
 import {
   ProvideFontAwesomeProPlugin,
   ProvideCustomIcons,
-} from "./plugins/builder/src/builderPlugins.custom";
+} from "./plugins/builder/src/builderPlugins.custom.ts";
 import path from "node:path";
 import MagicString from "magic-string";
 

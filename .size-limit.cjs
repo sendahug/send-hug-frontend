@@ -29,8 +29,6 @@
   SOFTWARE.
 */
 
-import type { SizeLimitConfig } from "size-limit";
-
 module.exports = [
   {
     name: "Main Bundle",
@@ -95,4 +93,4 @@ module.exports = [
     limit: "10 kB",
     path: ["dist/styles.css"],
   },
-] satisfies SizeLimitConfig;
+];

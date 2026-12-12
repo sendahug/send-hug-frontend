@@ -56,13 +56,9 @@ type PostsMessagesCursor =
   | null
   | undefined;
 type ThreadsCursor =
-  | IDBPCursorWithValue<MyDB, ["threads"], "threads", "latest", "readwrite">
-  | null
-  | undefined;
+  IDBPCursorWithValue<MyDB, ["threads"], "threads", "latest", "readwrite"> | null | undefined;
 type DBCursor =
-  | IDBPCursorWithValue<MyDB, [IdbStoreType], IdbStoreType, unknown, "readwrite">
-  | null
-  | undefined;
+  IDBPCursorWithValue<MyDB, [IdbStoreType], IdbStoreType, unknown, "readwrite"> | null | undefined;
 
 @Injectable({
   providedIn: "root",

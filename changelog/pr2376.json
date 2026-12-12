@@ -1,0 +1,13 @@
+{
+  "pr_number": 2376,
+  "changes": [
+    {
+      "change": "Chores",
+      "description": "Added Playwright to the dependencies list to ensure a compatible version is installed in CI. This fixes a bug in GitHub Actions where Playwright install failed in the newest version of Ubuntu."
+    },
+    {
+      "change": "Chores",
+      "description": "Updated the versions of the orbs used in CircleCI."
+    }
+  ]
+}

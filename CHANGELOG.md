@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 2026-12-14
+
+#### Chores
+
+- Bumped the version of Node in GitHub Actions to 26 (current LTS). ([#2369](https://github.com/sendahug/send-hug-frontend/pull/2369))
+- Bumped the version of several development dependenvies (size-limit dependencies, @types/node, axe-core, jiti, less, ng-mocks, prettier, tslib) and idb. ([#2369](https://github.com/sendahug/send-hug-frontend/pull/2369))
+- Added Playwright to the dependencies list to ensure a compatible version is installed in CI. This fixes a bug in GitHub Actions where Playwright install failed in the newest version of Ubuntu. ([#2376](https://github.com/sendahug/send-hug-frontend/pull/2376))
+- Updated the versions of the orbs used in CircleCI. ([#2376](https://github.com/sendahug/send-hug-frontend/pull/2376))
+
 ### 2025-11-02
 
 #### Chores

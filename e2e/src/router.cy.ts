@@ -3,10 +3,12 @@ describe("Send A Hug Router", () => {
   // TODO: figure out why this isn't persisting
   before(() => {
     cy.visit("http://localhost:3000/login");
-    cy.get("#username").type(Cypress.env("ADMIN_USERNAME"));
-    cy.get("#password").type(Cypress.env("ADMIN_PASSWORD"));
-    cy.get("#logIn").click();
-    cy.url().should("equal", "http://localhost:3000/user");
+    cy.env(["ADMIN_USERNAME", "ADMIN_PASSWORD"]).then(({ username, password }) => {
+      cy.get("#username").type(username);
+      cy.get("#password").type(password);
+      cy.get("#logIn").click();
+      cy.url().should("equal", "http://localhost:3000/user");
+    });
   });
 
   // check the user is sent to the right page upon navigation

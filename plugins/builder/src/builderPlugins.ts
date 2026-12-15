@@ -145,9 +145,9 @@ export function instrumentFilesPlugin(config: CoverageConfig): BuilderPlugin {
       const instrumentedRes = transformSync(code, {
         filename: fileId,
         plugins: [
-          ["istanbul", {}],
+          ["istanbul"],
           ["@babel/plugin-syntax-decorators", { decoratorsBeforeExport: true }],
-          ["@babel/plugin-syntax-typescript", {}],
+          ["@babel/plugin-syntax-typescript"],
         ],
         sourceMaps: "inline",
       })?.code;

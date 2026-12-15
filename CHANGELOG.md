@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-15
+
+#### Chores
+
+- Bumped the version of the web-test-runner dependencies (to v1). ([#2385](https://github.com/sendahug/send-hug-frontend/pull/2385))
+
 ### 2026-12-14
 
 #### Chores

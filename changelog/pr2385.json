@@ -1,9 +1,0 @@
-{
-  "pr_number": 2385,
-  "changes": [
-    {
-      "change": "Chores",
-      "description": "Bumped the version of the web-test-runner dependencies (to v1)."
-    }
-  ]
-}

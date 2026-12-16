@@ -48,7 +48,7 @@
     "eslint-plugin-cypress": "^7.2.1",
     "eslint-plugin-jasmine": "^4.2.2",
     "globals": "^16.5.0",
-    "jasmine-core": "^5.13.0",
+    "jasmine-core": "^7.1.0",
     "jiti": "^2.7.0",
     "less": "^4.9.1",
     "magic-string": "^0.30.21",
